@@ -10,10 +10,7 @@ def importar_fichero(nombre: str):
         with file.open("r", encoding="utf-8") as f:
             data = json.load(f)
         return data
-    except FileNotFoundError:
-        f.touch()
-        return ""
-    except json.decoder.JSONDecodeError:
+    except Exception:
         return ""
 
 def exportar_fichero(nombre: str, data):

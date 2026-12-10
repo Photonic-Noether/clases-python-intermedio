@@ -14,7 +14,7 @@ from . import ficheros
 from . import multimedia
 
 
-def consultar() -> None:
+def consultar():
     data = ""
     print("Las listas presentes son: libros; musica; peliculas; videojuegos")
     try:
@@ -29,7 +29,7 @@ def consultar() -> None:
         else:
             return seleccion, data
 
-def agregar() -> None:
+def agregar():
     cod, data = consultar()
 
     match cod:
@@ -48,7 +48,7 @@ def agregar() -> None:
     return cod, "-- ELEMENTO AGREGADO --"
 
 
-def eliminar() -> None:
+def eliminar():
     cod, data = consultar()
 
     elemento_eliminar = input("Escribe el nombre del elemento a eliminar: ")
@@ -61,13 +61,37 @@ def eliminar() -> None:
 
     return cod, "No se encontró ningún elemento para eliminar"
 
+def modificar():
+    cod, data = consultar()
+    
+    elemento_modificar = input("Escribe el nombre del elemento a modificar: ")
+
+    for i, d in enumerate(data):
+        if d["nombre"] == elemento_modificar:
+            match cod:
+                case "libros":
+                    nuevo_elem = multimedia.Libro()
+                case "musica":
+                    nuevo_elem = multimedia.Musica()
+                case "peliculas":
+                    nuevo_elem = multimedia.Pelicula()
+                case "videojuegos":
+                    nuevo_elem = multimedia.Videojuego()
+            data[i] = nuevo_elem.to_collect()
+
+            ficheros.exportar_fichero(cod, data)
+
+            return cod, "-- ELEMENTO MODIFICADO --"
+
+    return cod, "No se encontró ningún elemento para modificar"
 
 def main() -> None:
     opciones = {
         1: ("Consultar", consultar),
         2: ("Agregar elemento", agregar),
         3: ("Eliminar elemento", eliminar),
-        4: ("Salir", None)
+        4: ("Modificar elemento", modificar),
+        5: ("Salir", None)
     }
 
     while True:
