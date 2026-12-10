@@ -1,0 +1,12 @@
+INTENTOS_MAXIMOS = 3
+
+def reintentar(funcion):
+    def wrapper():
+        for i in range(INTENTOS_MAXIMOS):
+            try:
+                return funcion()
+            except Exception:
+                print("La función ha fallado")
+                if i == (INTENTOS_MAXIMOS - 1):
+                    raise
+    return wrapper
