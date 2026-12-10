@@ -3,18 +3,20 @@
 import random
 
 
-def reintentar(funcion):
-    def wrapper():
-        for i in range(3):
-            try:
-                return funcion()
-            except ValueError:
-                print("La función ha fallado")
-                if i == 2:
-                    print("Se ha superado el número de reintentos")
-    return wrapper
+def reintentar(reintentos):
+    def decorator(funcion):
+        def wrapper():
+            for i in range(reintentos):
+                try:
+                    return funcion()
+                except ValueError:
+                    print("La función ha fallado")
+                    if i == reintentos - 1:
+                        print("Se ha superado el número de reintentos")
+        return wrapper
+    return decorator
 
-@reintentar
+@reintentar(4)
 def ruleta():
     numero = random.randint(1, 10)
     if numero > 3:
