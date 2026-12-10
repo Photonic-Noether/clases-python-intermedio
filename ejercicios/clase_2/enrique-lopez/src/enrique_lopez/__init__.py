@@ -1,17 +1,6 @@
-# Desarrollar mediante clases y orientación a objetos un gestor de biblioteca multimedia (libros, música, peliculas, videojuegos, ...)
-# se debe de poder almacenar, consultar, eliminar, modificar, etc... cada uno de estos elementos mediante un gestor
-# además deberíamos de poder guardar esta info en jsons (por ejemplo uno para música, otro para libros, etc...)
-# todo mediante una única interfaz sencilla
-# pull request a rama Clase_2
-# recordad los principios SOLID!!
-# Reto extra: al final cuando terminéis, usad la AI para hacer una review final para ver que puede mejorar (copilot es gratis en su modelo pequeñito)
-# Reto extra: usar precommit con mypy, pytest y ruff
- 
-
 from pprint import pprint
 
-from . import ficheros
-from . import multimedia
+from . import ficheros, multimedia
 
 
 def consultar():
