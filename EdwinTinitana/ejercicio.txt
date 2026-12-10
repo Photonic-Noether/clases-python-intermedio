@@ -21,4 +21,12 @@ recordad los principios SOLID!!
 Reto extra: al final cuando terminéis, usad la AI para hacer una review final para ver que puede mejorar (copilot es gratis en su modelo pequeñito)
  
 Reto extra: usar precommit con mypy, pytest y ruff
+
+
+
+Ejercicio
+ 
+Hacer un decorador que reintente una función cuando falla, hasta un máximo de 3 veces
+ 
+podéis hacer una función que falle usando números aleatorios, y raise
  
