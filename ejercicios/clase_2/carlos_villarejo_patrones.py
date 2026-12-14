@@ -41,9 +41,11 @@ class DescuentoVIP(Descuento):
         return precio
 
 class Producto:
-    def __init__(self, nombre, precio):
+    def __init__(self, nombre, precio, estrategia_descuento: Descuento = None):
         self.nombre = nombre
         self.precio = precio
+        self.estrategia = estrategia_descuento if estrategia_descuento is not None else NoDescuento()
+
 
     def calcular_precio(self, descuento):
         return descuento.aplicar(self.precio)
