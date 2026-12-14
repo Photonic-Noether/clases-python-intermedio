@@ -39,3 +39,14 @@ class DescuentoVIP(Descuento):
             return precio * 0.50
 
         return precio
+
+class Producto:
+    def __init__(self, nombre, precio):
+        self.nombre = nombre
+        self.precio = precio
+
+    def calcular_precio(self, descuento):
+        return descuento.aplicar(self.precio)
+    
+tomate = Producto("Tomate", 100)
+patata = Producto("Patata", 80)
