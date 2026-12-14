@@ -17,3 +17,8 @@ select = ["E", "F", "I", "UP"]
 [tool.mypy]
 python_version = "3.11"
 ignore_missing_imports = true
+
+[tool.uv.workspace]
+members = [
+    "ejercicios/clase_2/enrique-lopez",
+]
