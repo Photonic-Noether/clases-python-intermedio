@@ -1,0 +1,20 @@
+
+Ejercicio 
+
+Hacer un decorador que sea limitar_valor(valor)
+ 
+de forma que limite el valor que una función devuelve, a ese maximo
+ 
+por ejemplo, si limitamos a 100, y la función devuelve 1000, entonces el return debería ser de 100
+ 
+Ejercicio mas difícil (solo para quien termine):
+ 
+Hacer una cache
+ 
+es decir, queremos un decorador @cache que lo que haga sea que una función no tenga que volver a ejecutar su código si el input es el mismo (se devuelve directamente el output), ejemplo:
+ 
+sumar(1, 2)
+ 
+la primera vez, calculamos 1 + 2 = 3
+la segunda vez, no se calcula nada, directamente devolvemos 3 porque ya sabemos que el resultado es 3, ahorrando esa computacion
+ 
