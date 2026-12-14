@@ -30,12 +30,11 @@ class DescuentoEstudiante(Descuento):
 
 
 class DescuentoVIP(Descuento):
-    def __init__(self):
-        self.utilizado = False
+    utilizado = False
 
     def aplicar(self, precio):
-        if not self.utilizado:
-            self.utilizado = True
+        if not DescuentoVIP.utilizado:
+            DescuentoVIP.utilizado = True
             return precio * 0.50
 
         return precio
@@ -47,8 +46,19 @@ class Producto:
         self.estrategia = estrategia_descuento if estrategia_descuento is not None else NoDescuento()
 
 
-    def calcular_precio(self, descuento):
-        return descuento.aplicar(self.precio)
+    def calcular_precio(self):
+        return self.estrategia.aplicar(self.precio)
     
 tomate = Producto("Tomate", 100)
 patata = Producto("Patata", 80)
+zanahoria = Producto("Zanahoria", 100, DescuentoNormal())
+lechuga = Producto("Lechuga", 100, DescuentoNormal(15))
+puerro = Producto("Puerro", 100, DescuentoEstudiante(True))
+kiwi = Producto("kiwi", 100, DescuentoEstudiante(False))
+manzana = Producto("Manzana", 100, DescuentoVIP())
+pera = Producto("Pera", 100, DescuentoVIP())
+
+lista = [tomate, patata, zanahoria, lechuga, puerro, kiwi, manzana, pera]
+
+for i in lista: 
+    print(i.calcular_precio())
