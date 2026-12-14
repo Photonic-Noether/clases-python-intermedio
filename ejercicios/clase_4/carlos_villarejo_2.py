@@ -10,3 +10,12 @@ def cache(func):
 
     return wrapper
 
+@cache
+def suma(a, b):
+    return a + b
+
+
+print(suma(1, 1))
+print(suma(1, 2))
+print(suma(1, 1))
+print(suma(1, 2))
